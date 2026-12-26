@@ -1,0 +1,763 @@
+{
+  "run": "/scratch/jfx/spec26-cy/sims/firesim/deploy/results-workload/2026-10-27--15-44-18-spec-intrate-ref",
+  "method": "Split saved aggregate stdout at exact command markers; run installed SPEC specdiff options unchanged. For VPR, reconstruct metric input logs from command console output and run its host vpr_out_compare tool. No benchmark is rerun.",
+  "benchmarks": [
+    {
+      "benchmark": "706.stockfish_r",
+      "fully_checkable": false,
+      "status": "UNAVAILABLE",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "MISSING": 3
+      },
+      "recovered_stdout": [],
+      "prechecks": [],
+      "checks": [
+        {
+          "file": "stockfish_spec_ref_pos_1to6_classical.out",
+          "status": "MISSING"
+        },
+        {
+          "file": "stockfish_spec_ref_pos_1to6_nnue.out",
+          "status": "MISSING"
+        },
+        {
+          "file": "stockfish_spec_ref_pos_7to11_nnue.out",
+          "status": "MISSING"
+        }
+      ]
+    },
+    {
+      "benchmark": "707.ntest_r",
+      "fully_checkable": true,
+      "status": "PASS",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "MISSING": 0
+      },
+      "recovered_stdout": [
+        "ntest.Othello.154.20.16.out"
+      ],
+      "prechecks": [],
+      "checks": [
+        {
+          "file": "ntest.Othello.154.20.16.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        }
+      ]
+    },
+    {
+      "benchmark": "708.sqlite_r",
+      "fully_checkable": true,
+      "status": "PASS",
+      "counts": {
+        "PASS": 3,
+        "FAIL": 0,
+        "MISSING": 0
+      },
+      "recovered_stdout": [
+        "sqlite_r.main.out",
+        "sqlite_r.cte.out",
+        "sqlite_r.fp.out"
+      ],
+      "prechecks": [],
+      "checks": [
+        {
+          "file": "sqlite_r.cte.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "sqlite_r.fp.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "sqlite_r.main.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        }
+      ]
+    },
+    {
+      "benchmark": "710.omnetpp_r",
+      "fully_checkable": false,
+      "status": "UNAVAILABLE",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "MISSING": 12
+      },
+      "recovered_stdout": [
+        "omnetpp.General-0.out",
+        "omnetpp.OneFifo-0.out",
+        "omnetpp.TandemFifos-0.out",
+        "omnetpp.SmallCQN-0.out",
+        "omnetpp.Ring-0.out",
+        "omnetpp.Terminal-0.out",
+        "omnetpp.CallCenter-0.out",
+        "omnetpp.ForkJoin-0.out",
+        "omnetpp.ResourceAllocation-0.out",
+        "omnetpp.AllocDealloc-0.out"
+      ],
+      "prechecks": [],
+      "checks": [
+        {
+          "file": "queuenet-AllocDealloc-0.sca",
+          "status": "MISSING"
+        },
+        {
+          "file": "queuenet-CallCenter-0.sca",
+          "status": "MISSING"
+        },
+        {
+          "file": "queuenet-ForkJoin-0.sca",
+          "status": "MISSING"
+        },
+        {
+          "file": "queuenet-OneFifo-0.sca",
+          "status": "MISSING"
+        },
+        {
+          "file": "queuenet-ResourceAllocation-0.sca",
+          "status": "MISSING"
+        },
+        {
+          "file": "queuenet-Ring-0.sca",
+          "status": "MISSING"
+        },
+        {
+          "file": "queuenet-SmallCQN-0.sca",
+          "status": "MISSING"
+        },
+        {
+          "file": "queuenet-TandemFifos-0.sca",
+          "status": "MISSING"
+        },
+        {
+          "file": "queuenet-Terminal-0.sca",
+          "status": "MISSING"
+        },
+        {
+          "file": "randomMesh-General-0.sca",
+          "status": "MISSING"
+        },
+        {
+          "file": "randomMesh-General-1.sca",
+          "status": "MISSING"
+        },
+        {
+          "file": "randomMesh-General-2.sca",
+          "status": "MISSING"
+        }
+      ]
+    },
+    {
+      "benchmark": "714.cpython_r",
+      "fully_checkable": true,
+      "status": "PASS",
+      "counts": {
+        "PASS": 3,
+        "FAIL": 0,
+        "MISSING": 0
+      },
+      "recovered_stdout": [
+        "cpython_r_0.out",
+        "cpython_r_1.out",
+        "cpython_r_2.out"
+      ],
+      "prechecks": [],
+      "checks": [
+        {
+          "file": "cpython_r_0.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "cpython_r_1.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "cpython_r_2.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        }
+      ]
+    },
+    {
+      "benchmark": "721.gcc_r",
+      "fully_checkable": false,
+      "status": "UNAVAILABLE",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "MISSING": 3
+      },
+      "recovered_stdout": [
+        "gcc-pp.c.opts-O2_-fpic.out",
+        "gcc-smaller.c.opts-O3_-fipa-pta.out",
+        "ref32.c.opts-O3_-finline-limit_12000_-fno-tree-vrp.out"
+      ],
+      "prechecks": [],
+      "checks": [
+        {
+          "file": "gcc-pp.c.opts-O2_-fpic.s",
+          "status": "MISSING"
+        },
+        {
+          "file": "gcc-smaller.c.opts-O3_-fipa-pta.s",
+          "status": "MISSING"
+        },
+        {
+          "file": "ref32.c.opts-O3_-finline-limit_12000_-fno-tree-vrp.s",
+          "status": "MISSING"
+        }
+      ]
+    },
+    {
+      "benchmark": "723.llvm_r",
+      "fully_checkable": true,
+      "status": "PASS",
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "MISSING": 0
+      },
+      "recovered_stdout": [
+        "transformsplus.bc.opts-S_-O3_-mcpu_pwr9.out",
+        "codegen.bc.opts-S_-O3_-mcpu_pwr9.out"
+      ],
+      "prechecks": [],
+      "checks": [
+        {
+          "file": "codegen.bc.opts-S_-O3_-mcpu_pwr9.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "transformsplus.bc.opts-S_-O3_-mcpu_pwr9.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        }
+      ]
+    },
+    {
+      "benchmark": "727.cppcheck_r",
+      "fully_checkable": false,
+      "status": "PARTIAL",
+      "counts": {
+        "PASS": 3,
+        "FAIL": 0,
+        "MISSING": 6
+      },
+      "recovered_stdout": [
+        "cppcheck_r.738_bogey.out",
+        "cppcheck_r.747_bogey.out",
+        "cppcheck_r.770_bogey.out"
+      ],
+      "prechecks": [],
+      "checks": [
+        {
+          "file": "738_bogey.txt",
+          "status": "MISSING"
+        },
+        {
+          "file": "738_report.txt",
+          "status": "MISSING"
+        },
+        {
+          "file": "747_bogey.txt",
+          "status": "MISSING"
+        },
+        {
+          "file": "747_report.txt",
+          "status": "MISSING"
+        },
+        {
+          "file": "770_bogey.txt",
+          "status": "MISSING"
+        },
+        {
+          "file": "770_report.txt",
+          "status": "MISSING"
+        },
+        {
+          "file": "cppcheck_r.738_bogey.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "cppcheck_r.747_bogey.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "cppcheck_r.770_bogey.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        }
+      ]
+    },
+    {
+      "benchmark": "729.abc_r",
+      "fully_checkable": false,
+      "status": "PARTIAL",
+      "counts": {
+        "PASS": 3,
+        "FAIL": 0,
+        "MISSING": 3
+      },
+      "recovered_stdout": [
+        "twoexact.out",
+        "beem6-fraig.out",
+        "mem_ctrl.out",
+        "vga_lcd_miter.out",
+        "mcml.out",
+        "des_system90.out"
+      ],
+      "prechecks": [],
+      "checks": [
+        {
+          "file": "beem6.out.aig",
+          "status": "MISSING"
+        },
+        {
+          "file": "des_system90.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "mcml.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "mem_ctrl.out.aig",
+          "status": "MISSING"
+        },
+        {
+          "file": "twoexact.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "vga_lcd_miter.out.aig",
+          "status": "MISSING"
+        }
+      ]
+    },
+    {
+      "benchmark": "734.vpr_r",
+      "fully_checkable": true,
+      "status": "PASS",
+      "counts": {
+        "PASS": 18,
+        "FAIL": 0,
+        "MISSING": 0
+      },
+      "recovered_stdout": [
+        "JPEG_stratixiv_arch_timing.blif.place.out",
+        "JPEG_stratixiv_arch_timing.blif.route.out",
+        "smithwaterman_stratixiv_arch_timing.blif.place.out",
+        "smithwaterman_stratixiv_arch_timing.blif.route.out"
+      ],
+      "prechecks": [
+        {
+          "file": "compare_JPEG_stratixiv_arch_timing.blif.place.log.swap_call.out",
+          "returncode": 0
+        },
+        {
+          "file": "compare_JPEG_stratixiv_arch_timing.blif.place.log.swap_accepted.out",
+          "returncode": 0
+        },
+        {
+          "file": "compare_JPEG_stratixiv_arch_timing.blif.place.log.swap_rejected.out",
+          "returncode": 0
+        },
+        {
+          "file": "compare_JPEG_stratixiv_arch_timing.blif.route.log.num_rr_nodes.out",
+          "returncode": 0
+        },
+        {
+          "file": "compare_JPEG_stratixiv_arch_timing.blif.route.log.num_rr_edges.out",
+          "returncode": 0
+        },
+        {
+          "file": "compare_JPEG_stratixiv_arch_timing.blif.route.log.heap_pushes.out",
+          "returncode": 0
+        },
+        {
+          "file": "compare_JPEG_stratixiv_arch_timing.blif.route.log.heap_pops.out",
+          "returncode": 0
+        },
+        {
+          "file": "compare_JPEG_stratixiv_arch_timing.blif.route.log.critical_path_delay.out",
+          "returncode": 0
+        },
+        {
+          "file": "compare_JPEG_stratixiv_arch_timing.blif.route.log.routed_wire_length.out",
+          "returncode": 0
+        },
+        {
+          "file": "compare_smithwaterman_stratixiv_arch_timing.blif.place.log.swap_call.out",
+          "returncode": 0
+        },
+        {
+          "file": "compare_smithwaterman_stratixiv_arch_timing.blif.place.log.swap_accepted.out",
+          "returncode": 0
+        },
+        {
+          "file": "compare_smithwaterman_stratixiv_arch_timing.blif.place.log.swap_rejected.out",
+          "returncode": 0
+        },
+        {
+          "file": "compare_smithwaterman_stratixiv_arch_timing.blif.route.log.num_rr_nodes.out",
+          "returncode": 0
+        },
+        {
+          "file": "compare_smithwaterman_stratixiv_arch_timing.blif.route.log.num_rr_edges.out",
+          "returncode": 0
+        },
+        {
+          "file": "compare_smithwaterman_stratixiv_arch_timing.blif.route.log.heap_pushes.out",
+          "returncode": 0
+        },
+        {
+          "file": "compare_smithwaterman_stratixiv_arch_timing.blif.route.log.heap_pops.out",
+          "returncode": 0
+        },
+        {
+          "file": "compare_smithwaterman_stratixiv_arch_timing.blif.route.log.critical_path_delay.out",
+          "returncode": 0
+        },
+        {
+          "file": "compare_smithwaterman_stratixiv_arch_timing.blif.route.log.routed_wire_length.out",
+          "returncode": 0
+        }
+      ],
+      "checks": [
+        {
+          "file": "compare_JPEG_stratixiv_arch_timing.blif.place.log.swap_accepted.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "compare_JPEG_stratixiv_arch_timing.blif.place.log.swap_call.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "compare_JPEG_stratixiv_arch_timing.blif.place.log.swap_rejected.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "compare_JPEG_stratixiv_arch_timing.blif.route.log.critical_path_delay.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "compare_JPEG_stratixiv_arch_timing.blif.route.log.heap_pops.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "compare_JPEG_stratixiv_arch_timing.blif.route.log.heap_pushes.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "compare_JPEG_stratixiv_arch_timing.blif.route.log.num_rr_edges.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "compare_JPEG_stratixiv_arch_timing.blif.route.log.num_rr_nodes.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "compare_JPEG_stratixiv_arch_timing.blif.route.log.routed_wire_length.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "compare_smithwaterman_stratixiv_arch_timing.blif.place.log.swap_accepted.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "compare_smithwaterman_stratixiv_arch_timing.blif.place.log.swap_call.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "compare_smithwaterman_stratixiv_arch_timing.blif.place.log.swap_rejected.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "compare_smithwaterman_stratixiv_arch_timing.blif.route.log.critical_path_delay.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "compare_smithwaterman_stratixiv_arch_timing.blif.route.log.heap_pops.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "compare_smithwaterman_stratixiv_arch_timing.blif.route.log.heap_pushes.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "compare_smithwaterman_stratixiv_arch_timing.blif.route.log.num_rr_edges.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "compare_smithwaterman_stratixiv_arch_timing.blif.route.log.num_rr_nodes.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "compare_smithwaterman_stratixiv_arch_timing.blif.route.log.routed_wire_length.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        }
+      ]
+    },
+    {
+      "benchmark": "735.gem5_r",
+      "fully_checkable": false,
+      "status": "UNAVAILABLE",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "MISSING": 4
+      },
+      "recovered_stdout": [
+        "run_riscv_boot.py_o3_10_--max-ticks_10_000_000_000.out",
+        "run_riscv_boot.py_timing_4_--max-ticks_20_000_000_000.out",
+        "synthetic_traffic.py_LinearGenerator_21.out",
+        "synthetic_traffic.py_LinearGenerator_74_--ruby.out"
+      ],
+      "prechecks": [],
+      "checks": [
+        {
+          "file": "run_riscv_boot.py_o3_10_--max-ticks_10_000_000_000_stats.out",
+          "status": "MISSING"
+        },
+        {
+          "file": "run_riscv_boot.py_timing_4_--max-ticks_20_000_000_000_stats.out",
+          "status": "MISSING"
+        },
+        {
+          "file": "synthetic_traffic.py_LinearGenerator_21_stats.out",
+          "status": "MISSING"
+        },
+        {
+          "file": "synthetic_traffic.py_LinearGenerator_74_--ruby_stats.out",
+          "status": "MISSING"
+        }
+      ]
+    },
+    {
+      "benchmark": "750.sealcrypto_r",
+      "fully_checkable": true,
+      "status": "PASS",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "MISSING": 0
+      },
+      "recovered_stdout": [
+        "homoencrypt.refrate_ecuador_province_capitals_refrate.csv_Galapagos.out"
+      ],
+      "prechecks": [],
+      "checks": [
+        {
+          "file": "homoencrypt.refrate_ecuador_province_capitals_refrate.csv_Galapagos.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        }
+      ]
+    },
+    {
+      "benchmark": "753.ns3_r",
+      "fully_checkable": false,
+      "status": "PARTIAL",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 0,
+        "MISSING": 10
+      },
+      "recovered_stdout": [
+        "mobile-scenario_0.out",
+        "tcp-pacing_1.out",
+        "lena-radio-link-failure_2.out",
+        "dctcp-example_3.out",
+        "wifi-mixed-network_4.out",
+        "wifi-eht-network_5.out"
+      ],
+      "prechecks": [],
+      "checks": [
+        {
+          "file": "dctcp-example-fairness.dat",
+          "status": "MISSING"
+        },
+        {
+          "file": "dctcp-example-s1-r1-throughput.dat",
+          "status": "MISSING"
+        },
+        {
+          "file": "dctcp-example-s2-r2-throughput.dat",
+          "status": "MISSING"
+        },
+        {
+          "file": "dctcp-example-s3-r1-throughput.dat",
+          "status": "MISSING"
+        },
+        {
+          "file": "dctcp-example-t1-length.dat",
+          "status": "MISSING"
+        },
+        {
+          "file": "dctcp-example-t2-length.dat",
+          "status": "MISSING"
+        },
+        {
+          "file": "dctcp-example_3.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "lena-radio-link-failure_2.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "mobile-scenario.xml",
+          "status": "MISSING"
+        },
+        {
+          "file": "rlf_dl_thrput_2_eNB_ideal_rrc",
+          "status": "MISSING"
+        },
+        {
+          "file": "tcp-dynamic-pacing-cwnd.dat",
+          "status": "MISSING"
+        },
+        {
+          "file": "tcp-dynamic-pacing-ssthresh.dat",
+          "status": "MISSING"
+        },
+        {
+          "file": "tcp-pacing_1.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "wifi-eht-network_5.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        },
+        {
+          "file": "wifi-mixed-network_4.out",
+          "status": "PASS",
+          "returncode": 0,
+          "diagnostic": "specdiff run completed\n"
+        }
+      ]
+    },
+    {
+      "benchmark": "777.zstd_r",
+      "fully_checkable": false,
+      "status": "UNAVAILABLE",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "MISSING": 8
+      },
+      "recovered_stdout": [],
+      "prechecks": [],
+      "checks": [
+        {
+          "file": "zstd.b10_e10_verbose_i6_cld.tar.out",
+          "status": "MISSING"
+        },
+        {
+          "file": "zstd.b14_e14_verbose_i4_cld.tar.out",
+          "status": "MISSING"
+        },
+        {
+          "file": "zstd.b16_e16_verbose_i1_cld.tar.out",
+          "status": "MISSING"
+        },
+        {
+          "file": "zstd.b18_e18_verbose_i1_cld.tar.out",
+          "status": "MISSING"
+        },
+        {
+          "file": "zstd.b19_e19_verbose_i1_cld.tar.out",
+          "status": "MISSING"
+        },
+        {
+          "file": "zstd.b3_e3_verbose_i40_cld.tar.out",
+          "status": "MISSING"
+        },
+        {
+          "file": "zstd.b5_e5_verbose_i25_cld.tar.out",
+          "status": "MISSING"
+        },
+        {
+          "file": "zstd.b7_e7_verbose_i12_cld.tar.out",
+          "status": "MISSING"
+        }
+      ]
+    }
+  ]
+}

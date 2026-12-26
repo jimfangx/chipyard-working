@@ -1,0 +1,17 @@
+# Sanitized reproduction; authentication headers omitted. Do not send unsigned.
+POST / HTTP/1.1
+Host: ec2.us-west-2.amazonaws.com
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Authorization: <REDACTED>
+
+Action=TerminateInstances&Version=2016-11-15&InstanceId.1=i-0d70e43b46009c045&InstanceId.2=i-0975d18b1013dc73a&DryRun=false
+
+# Response
+HTTP/1.1 500
+x-amzn-RequestId: df861626-55c9-435e-b901-cebd6bd0f3a9
+Content-Type: text/xml;charset=UTF-8
+Date: Mon, 02 Nov 2026 10:16:21 GMT
+Server: AmazonEC2
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Response><Errors><Error><Code>InternalError</Code><Message>An internal error has occurred</Message></Error></Errors><RequestID>df861626-55c9-435e-b901-cebd6bd0f3a9</RequestID></Response>

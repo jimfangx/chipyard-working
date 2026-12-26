@@ -1,0 +1,308 @@
+{
+  "checked_at": "2026-11-02T10:16:19.112626+00:00",
+  "region": "us-west-2",
+  "captures": [
+    {
+      "label": "Direct SDK dry-run: two f2.48xlarge",
+      "request": {
+        "method": "POST",
+        "url": "https://ec2.us-west-2.amazonaws.com/",
+        "headers": {
+          "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
+          "Authorization": "<REDACTED>"
+        },
+        "body": "Action=TerminateInstances&Version=2016-11-15&InstanceId.1=i-0d70e43b46009c045&InstanceId.2=i-0975d18b1013dc73a&DryRun=true"
+      },
+      "response": {
+        "status": 412,
+        "headers": {
+          "x-amzn-RequestId": "15cad39c-bfa1-45a2-bfec-4618407021a1",
+          "Content-Type": "text/xml;charset=UTF-8",
+          "Date": "Mon, 02 Nov 2026 10:16:19 GMT",
+          "Server": "AmazonEC2"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response><Errors><Error><Code>DryRunOperation</Code><Message>Request would have succeeded, but DryRun flag is set.</Message></Error></Errors><RequestID>15cad39c-bfa1-45a2-bfec-4618407021a1</RequestID></Response>"
+      },
+      "outcome": {
+        "success": false,
+        "code": "DryRunOperation",
+        "message": "Request would have succeeded, but DryRun flag is set.",
+        "request_id": "15cad39c-bfa1-45a2-bfec-4618407021a1"
+      }
+    },
+    {
+      "label": "Direct SDK dry-run: five f2.6xlarge",
+      "request": {
+        "method": "POST",
+        "url": "https://ec2.us-west-2.amazonaws.com/",
+        "headers": {
+          "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
+          "Authorization": "<REDACTED>"
+        },
+        "body": "Action=TerminateInstances&Version=2016-11-15&InstanceId.1=i-064f5c420a7b2b698&InstanceId.2=i-04df3f2c85355d796&InstanceId.3=i-0222b3d2f62ff6d81&InstanceId.4=i-0a97320cf1f87bfae&InstanceId.5=i-079ce1a0ba868da06&DryRun=true"
+      },
+      "response": {
+        "status": 412,
+        "headers": {
+          "x-amzn-RequestId": "7ebcf691-9353-4273-b48c-8abb8a6b6ddb",
+          "Content-Type": "text/xml;charset=UTF-8",
+          "Date": "Mon, 02 Nov 2026 10:16:19 GMT",
+          "Server": "AmazonEC2"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response><Errors><Error><Code>DryRunOperation</Code><Message>Request would have succeeded, but DryRun flag is set.</Message></Error></Errors><RequestID>7ebcf691-9353-4273-b48c-8abb8a6b6ddb</RequestID></Response>"
+      },
+      "outcome": {
+        "success": false,
+        "code": "DryRunOperation",
+        "message": "Request would have succeeded, but DryRun flag is set.",
+        "request_id": "7ebcf691-9353-4273-b48c-8abb8a6b6ddb"
+      }
+    },
+    {
+      "label": "Direct SDK actual request: same parameters as FireSim",
+      "request": {
+        "method": "POST",
+        "url": "https://ec2.us-west-2.amazonaws.com/",
+        "headers": {
+          "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
+          "Authorization": "<REDACTED>"
+        },
+        "body": "Action=TerminateInstances&Version=2016-11-15&InstanceId.1=i-0d70e43b46009c045&InstanceId.2=i-0975d18b1013dc73a&DryRun=false"
+      },
+      "response": {
+        "status": 500,
+        "headers": {
+          "x-amzn-RequestId": "ce08c554-0f10-4ea3-b6f6-d014b331e91f",
+          "Content-Type": "text/xml;charset=UTF-8",
+          "Date": "Mon, 02 Nov 2026 10:16:20 GMT",
+          "Server": "AmazonEC2"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response><Errors><Error><Code>InternalError</Code><Message>An internal error has occurred</Message></Error></Errors><RequestID>ce08c554-0f10-4ea3-b6f6-d014b331e91f</RequestID></Response>"
+      },
+      "outcome": {
+        "success": false,
+        "code": "InternalError",
+        "message": "An internal error has occurred",
+        "request_id": "ce08c554-0f10-4ea3-b6f6-d014b331e91f"
+      }
+    },
+    {
+      "label": "Manual SigV4 HTTPS POST, same payload; bypasses FireSim and EC2 SDK client",
+      "request": {
+        "method": "POST",
+        "url": "https://ec2.us-west-2.amazonaws.com/",
+        "headers": {
+          "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
+          "Authorization": "<REDACTED>"
+        },
+        "body": "Action=TerminateInstances&Version=2016-11-15&InstanceId.1=i-0d70e43b46009c045&InstanceId.2=i-0975d18b1013dc73a&DryRun=false"
+      },
+      "response": {
+        "status": 500,
+        "headers": {
+          "x-amzn-RequestId": "df861626-55c9-435e-b901-cebd6bd0f3a9",
+          "Content-Type": "text/xml;charset=UTF-8",
+          "Date": "Mon, 02 Nov 2026 10:16:21 GMT",
+          "Server": "AmazonEC2"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response><Errors><Error><Code>InternalError</Code><Message>An internal error has occurred</Message></Error></Errors><RequestID>df861626-55c9-435e-b901-cebd6bd0f3a9</RequestID></Response>"
+      }
+    },
+    {
+      "label": "One f2.48xlarge, optional DryRun omitted: i-0d70e43b46009c045",
+      "request": {
+        "method": "POST",
+        "url": "https://ec2.us-west-2.amazonaws.com/",
+        "headers": {
+          "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
+          "Authorization": "<REDACTED>"
+        },
+        "body": "Action=TerminateInstances&Version=2016-11-15&InstanceId.1=i-0d70e43b46009c045"
+      },
+      "response": {
+        "status": 500,
+        "headers": {
+          "x-amzn-RequestId": "37ce6ce9-d0c1-4ac0-810f-954ee76e781a",
+          "Content-Type": "text/xml;charset=UTF-8",
+          "Date": "Mon, 02 Nov 2026 10:17:18 GMT",
+          "Server": "AmazonEC2"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response><Errors><Error><Code>InternalError</Code><Message>An internal error has occurred</Message></Error></Errors><RequestID>37ce6ce9-d0c1-4ac0-810f-954ee76e781a</RequestID></Response>"
+      },
+      "outcome": {
+        "success": false,
+        "code": "InternalError",
+        "message": "An internal error has occurred",
+        "request_id": "37ce6ce9-d0c1-4ac0-810f-954ee76e781a"
+      }
+    },
+    {
+      "label": "Other f2.48xlarge, optional DryRun omitted: i-0975d18b1013dc73a",
+      "request": {
+        "method": "POST",
+        "url": "https://ec2.us-west-2.amazonaws.com/",
+        "headers": {
+          "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
+          "Authorization": "<REDACTED>"
+        },
+        "body": "Action=TerminateInstances&Version=2016-11-15&InstanceId.1=i-0975d18b1013dc73a"
+      },
+      "response": {
+        "status": 500,
+        "headers": {
+          "x-amzn-RequestId": "c61c655b-b93c-4528-a1ef-3ef9f5169c5b",
+          "Content-Type": "text/xml;charset=UTF-8",
+          "Date": "Mon, 02 Nov 2026 10:17:20 GMT",
+          "Server": "AmazonEC2"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response><Errors><Error><Code>InternalError</Code><Message>An internal error has occurred</Message></Error></Errors><RequestID>c61c655b-b93c-4528-a1ef-3ef9f5169c5b</RequestID></Response>"
+      },
+      "outcome": {
+        "success": false,
+        "code": "InternalError",
+        "message": "An internal error has occurred",
+        "request_id": "c61c655b-b93c-4528-a1ef-3ef9f5169c5b"
+      }
+    },
+    {
+      "label": "Five f2.6xlarge in other AZ, original FireSim parameters",
+      "request": {
+        "method": "POST",
+        "url": "https://ec2.us-west-2.amazonaws.com/",
+        "headers": {
+          "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
+          "Authorization": "<REDACTED>"
+        },
+        "body": "Action=TerminateInstances&Version=2016-11-15&InstanceId.1=i-064f5c420a7b2b698&InstanceId.2=i-04df3f2c85355d796&InstanceId.3=i-0222b3d2f62ff6d81&InstanceId.4=i-0a97320cf1f87bfae&InstanceId.5=i-079ce1a0ba868da06&DryRun=false"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "x-amzn-RequestId": "e54a7a51-1861-4bc5-9602-97ff9a9d1163",
+          "Content-Type": "text/xml;charset=UTF-8",
+          "Date": "Mon, 02 Nov 2026 10:17:21 GMT",
+          "Server": "AmazonEC2"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<TerminateInstancesResponse xmlns=\"http://ec2.amazonaws.com/doc/2016-11-15/\"><requestId>e54a7a51-1861-4bc5-9602-97ff9a9d1163</requestId><instancesSet><item><instanceId>i-0a97320cf1f87bfae</instanceId><currentState><code>32</code><name>shutting-down</name></currentState><previousState><code>16</code><name>running</name></previousState></item><item><instanceId>i-079ce1a0ba868da06</instanceId><currentState><code>32</code><name>shutting-down</name></currentState><previousState><code>16</code><name>running</name></previousState></item><item><instanceId>i-0222b3d2f62ff6d81</instanceId><currentState><code>32</code><name>shutting-down</name></currentState><previousState><code>16</code><name>running</name></previousState></item><item><instanceId>i-064f5c420a7b2b698</instanceId><currentState><code>32</code><name>shutting-down</name></currentState><previousState><code>16</code><name>running</name></previousState></item><item><instanceId>i-04df3f2c85355d796</instanceId><currentState><code>32</code><name>shutting-down</name></currentState><previousState><code>16</code><name>running</name></previousState></item></instancesSet></TerminateInstancesResponse>"
+      },
+      "outcome": {
+        "success": true,
+        "states": [
+          {
+            "InstanceId": "i-0a97320cf1f87bfae",
+            "CurrentState": {
+              "Code": 32,
+              "Name": "shutting-down"
+            },
+            "PreviousState": {
+              "Code": 16,
+              "Name": "running"
+            }
+          },
+          {
+            "InstanceId": "i-079ce1a0ba868da06",
+            "CurrentState": {
+              "Code": 32,
+              "Name": "shutting-down"
+            },
+            "PreviousState": {
+              "Code": 16,
+              "Name": "running"
+            }
+          },
+          {
+            "InstanceId": "i-0222b3d2f62ff6d81",
+            "CurrentState": {
+              "Code": 32,
+              "Name": "shutting-down"
+            },
+            "PreviousState": {
+              "Code": 16,
+              "Name": "running"
+            }
+          },
+          {
+            "InstanceId": "i-064f5c420a7b2b698",
+            "CurrentState": {
+              "Code": 32,
+              "Name": "shutting-down"
+            },
+            "PreviousState": {
+              "Code": 16,
+              "Name": "running"
+            }
+          },
+          {
+            "InstanceId": "i-04df3f2c85355d796",
+            "CurrentState": {
+              "Code": 32,
+              "Name": "shutting-down"
+            },
+            "PreviousState": {
+              "Code": 16,
+              "Name": "running"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "final_states": [
+    {
+      "id": "i-064f5c420a7b2b698",
+      "type": "f2.6xlarge",
+      "state": "shutting-down",
+      "az": "us-west-2c"
+    },
+    {
+      "id": "i-04df3f2c85355d796",
+      "type": "f2.6xlarge",
+      "state": "shutting-down",
+      "az": "us-west-2c"
+    },
+    {
+      "id": "i-0975d18b1013dc73a",
+      "type": "f2.48xlarge",
+      "state": "running",
+      "az": "us-west-2b"
+    },
+    {
+      "id": "i-0d70e43b46009c045",
+      "type": "f2.48xlarge",
+      "state": "running",
+      "az": "us-west-2b"
+    },
+    {
+      "id": "i-079ce1a0ba868da06",
+      "type": "f2.6xlarge",
+      "state": "shutting-down",
+      "az": "us-west-2c"
+    },
+    {
+      "id": "i-0222b3d2f62ff6d81",
+      "type": "f2.6xlarge",
+      "state": "shutting-down",
+      "az": "us-west-2c"
+    },
+    {
+      "id": "i-0a97320cf1f87bfae",
+      "type": "f2.6xlarge",
+      "state": "shutting-down",
+      "az": "us-west-2c"
+    }
+  ],
+  "final_state_checked_at": "2026-11-02T10:18:38.199249+00:00",
+  "conclusion": "Termination failure reproduced with direct SDK and manually signed HTTPS, individually and without DryRun: AWS-side failure for the two f2.48xlarge instances in us-west-2b. Five f2.6xlarge instances in us-west-2c accepted termination. FireSim aborted on the failing instance-type batch before attempting the smaller hosts.",
+  "termination_protection": {
+    "i-0d70e43b46009c045": false,
+    "i-0975d18b1013dc73a": false
+  },
+  "isolation": {
+    "outside_firesim_sdk_status": 500,
+    "outside_firesim_manual_https_status": 500,
+    "individual_instances_without_dryrun_status": 500,
+    "dry_run_permissions_confirmed": true,
+    "other_type_other_az_termination_status": 200,
+    "scope_limit": "This isolates the observed failures to these two instances; it does not establish an outage across all f2.48xlarge instances or all of us-west-2b."
+  }
+}

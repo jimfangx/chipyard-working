@@ -1,13 +1,15 @@
 # SPEC2026 intspeed test results
 
-Updated: 2026-10-23. All run-directory timestamps are UTC.
+Updated: 2026-12-26. All run-directory timestamps are UTC.
 
-Timing results are available for **all 13 benchmarks** from the 2026-10-23 04:55 suite run. All 13 simulator sessions completed, the manager collected their results, and no timing CSV records an explicit nonzero command exit. Benchmark output correctness has not been formally validated against SPEC reference outputs; these are test-input execution measurements, not SPEC reference scores.
+Timing results and collected artifacts are available for **all 13 benchmarks** from the 2026-11-02 11:03 suite run. All 13 simulator sessions completed, their execution and collection status files are zero, and all 38 recorded benchmark subcommands exited successfully. **All 46 SPEC output comparisons passed**, together with 18 prerequisite preprocessing commands. These are test-input execution measurements and correctness checks, not SPEC reference performance scores.
+
+**Suite runtime: 1 hour 37 minutes 15.825 seconds** for the logged `runworkload` invocation. Per-benchmark guest runtimes range from **0.31 seconds (GCC)** to **167.83 seconds (Cppcheck)**; the table below includes guest elapsed/user/kernel time and real host emulation time.
 
 The source run is:
 
-- Completed suite: [2026-10-23--04-55-25-spec-intspeed-test](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test).
-- Suite manager log: [2026-10-23--04-55-25-runworkload-82TL4CUYJ1G0RHDJ.log](../sims/firesim/deploy/logs/2026-10-23--04-55-25-runworkload-82TL4CUYJ1G0RHDJ.log). It reports all 13 jobs complete and `FireSim Simulation Exited Successfully`.
+- Completed suite: [2026-11-02--11-03-38-spec-intspeed-test](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test).
+- Suite manager log: [2026-11-02--11-03-38-runworkload-QUS5IPUNT1JH9LOV.log](../sims/firesim/deploy/logs/2026-11-02--11-03-38-runworkload-QUS5IPUNT1JH9LOV.log). It reports all 13 jobs complete and `FireSim Simulation Exited Successfully`.
 
 The benchmarks used the following setup:
 
@@ -28,62 +30,68 @@ The benchmarks used the following setup:
 | Topology | `no_net_config`; 13 simulated nodes |
 | Instruction tracing / IPC counters | TracerV recording disabled; AutoCounter read rate 0; no retired-instruction or AutoCounter result files collected |
 
+**Reference runs require at least 64 GiB of guest RAM per simulated machine.** The 16 GiB configuration used here was sufficient for the `test` inputs. See the [reference runtimes, memory failures and 64 GiB build settings](intspeed-ref.md).
+
 The thread setting controls benchmark execution on the simulated RISC-V core. Host compilation parallelism is a separate build setting. Guest RAM and rootfs disk capacity are also separate: these runs have 16 GiB of RAM and an 8 GiB disk per simulated machine.
 
-Setup evidence: the [per-benchmark FireMarshal configurations](../software/spec2026/marshal-configs), [single-thread build helper](../software/spec2026/build-int-single-thread.sh), [intspeed wrapper](../software/spec2026/speckle/spec26-run-scripts/intspeed.sh), [saved hardware summary](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-801.xz-801.xz_s/HW_CFG_SUMMARY), and [suite UART log](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-801.xz-801.xz_s/uartlog).
+Setup evidence: the [per-benchmark FireMarshal configurations](../software/spec2026/marshal-configs), [single-thread build helper](../software/spec2026/build-int-single-thread.sh), [intspeed wrapper](../software/spec2026/speckle/spec26-run-scripts/intspeed.sh), [saved hardware summary](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-801.xz-801.xz_s/HW_CFG_SUMMARY), and [suite UART log](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-801.xz-801.xz_s/uartlog).
 
-**Timing definitions:** Guest elapsed time is `/usr/bin/time`'s `RealTime` inside RISC-V Linux: the simulated wall-clock duration of the benchmark command. Guest user and kernel times are its CPU-time breakdown. Host emulation wall time is FireSim's `Wallclock Time Elapsed`: real-life time spent emulating the whole run, including Linux boot, the benchmark, and shutdown. It excludes run-farm provisioning and infrastructure setup. The two elapsed-time columns cover different intervals.
+**Timing definitions:** Guest elapsed time is `/usr/bin/time`'s `RealTime` inside RISC-V Linux: the simulated wall-clock duration of the benchmark command. Guest user and kernel times are its CPU-time breakdown. Host emulation wall time is FireSim's `Wallclock Time Elapsed`: real-life time spent emulating the whole run, including Linux boot, benchmark execution, guest artifact collection, and shutdown. It excludes run-farm provisioning and infrastructure setup. The two elapsed-time columns cover different intervals. Artifact collection and the later host-side correctness checks are excluded from the guest benchmark timings; the host-side correctness checks are also outside the FireSim emulation interval.
 
 The benchmark names below link to their raw timing CSVs. All timing values are seconds.
 
-| Benchmark | Guest elapsed (s) | Guest user CPU (s) | Guest kernel CPU (s) | Host emulation wall (s) | Collection status |
+| Benchmark | Guest elapsed (s) | Guest user CPU (s) | Guest kernel CPU (s) | Host emulation wall (s) | SPEC correctness checks |
 |---|---:|---:|---:|---:|---|
-| [801.xz_s](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-801.xz-801.xz_s/output/801.xz_s.csv) | 45.69 | 29.80 | 15.85 | 1523.3 | Collected |
-| [807.ntest_s](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-807.ntest-807.ntest_s/output/807.ntest_s.csv) | 1.46 | 1.37 | 0.06 | 124.3 | Collected |
-| [817.flac_s](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-817.flac-817.flac_s/output/817.flac_s.csv) | 20.40 | 19.50 | 0.64 | 653.4 | Collected |
-| [821.gcc_s](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-821.gcc-821.gcc_s/output/821.gcc_s.csv) | 0.31 | 0.11 | 0.14 | 99.2 | Collected |
-| [823.llvm_s](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-823.llvm-823.llvm_s/output/823.llvm_s.csv) | 8.69 | 8.36 | 0.23 | 378.0 | Collected |
-| [827.cppcheck_s](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-827.cppcheck-827.cppcheck_s/output/827.cppcheck_s.csv) | 167.72 | 166.43 | 1.05 | 5809.1 | Collected |
-| [829.abc_s](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-829.abc-829.abc_s/output/829.abc_s.csv) | 6.32 | 5.99 | 0.29 | 304.6 | Collected |
-| [834.vpr_s](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-834.vpr-834.vpr_s/output/834.vpr_s.csv) | 117.25 | 111.58 | 5.59 | 4301.2 | Collected |
-| [835.gem5_s](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-835.gem5-835.gem5_s/output/835.gem5_s.csv) | 13.03 | 12.81 | 0.17 | 437.0 | Collected |
-| [838.diamond_s](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-838.diamond-838.diamond_s/output/838.diamond_s.csv) | 67.72 | 53.24 | 14.44 | 1804.8 | Collected |
-| [846.minizinc_s](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-846.minizinc-846.minizinc_s/output/846.minizinc_s.csv) | 2.88 | 2.54 | 0.30 | 190.7 | Collected |
-| [853.ns3_s](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-853.ns3-853.ns3_s/output/853.ns3_s.csv) | 25.21 | 25.08 | 0.07 | 886.5 | Collected |
-| [854.graph500_s](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-854.graph500-854.graph500_s/output/854.graph500_s.csv) | 32.91 | 32.12 | 0.57 | 1738.5 | Collected |
+| [801.xz_s](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-801.xz-801.xz_s/output/801.xz_s.csv) | 45.58 | 29.85 | 15.70 | 1526.1 | [Passed 12/12](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-801.xz-801.xz_s/output/validation/801.xz_s-y4fnon9t/results.json) |
+| [807.ntest_s](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-807.ntest-807.ntest_s/output/807.ntest_s.csv) | 1.48 | 1.37 | 0.08 | 129.5 | [Passed 1/1](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-807.ntest-807.ntest_s/output/validation/807.ntest_s-67ct_clp/results.json) |
+| [817.flac_s](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-817.flac-817.flac_s/output/817.flac_s.csv) | 20.42 | 19.35 | 0.80 | 658.4 | [Passed 3/3](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-817.flac-817.flac_s/output/validation/817.flac_s-5wuadnp1/results.json) |
+| [821.gcc_s](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-821.gcc-821.gcc_s/output/821.gcc_s.csv) | 0.31 | 0.15 | 0.11 | 101.5 | [Passed 4/4](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-821.gcc-821.gcc_s/output/validation/821.gcc_s-ez36916u/results.json) |
+| [823.llvm_s](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-823.llvm-823.llvm_s/output/823.llvm_s.csv) | 8.68 | 8.34 | 0.25 | 380.7 | [Passed 1/1](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-823.llvm-823.llvm_s/output/validation/823.llvm_s-6_u8428a/results.json) |
+| [827.cppcheck_s](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-827.cppcheck-827.cppcheck_s/output/827.cppcheck_s.csv) | 167.83 | 166.56 | 1.02 | 5818.3 | [Passed 2/2](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-827.cppcheck-827.cppcheck_s/output/validation/827.cppcheck_s-m9v08cui/results.json) |
+| [829.abc_s](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-829.abc-829.abc_s/output/829.abc_s.csv) | 6.33 | 5.99 | 0.29 | 307.6 | [Passed 2/2](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-829.abc-829.abc_s/output/validation/829.abc_s-0uxg2coy/results.json) |
+| [834.vpr_s](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-834.vpr-834.vpr_s/output/834.vpr_s.csv) | 116.86 | 111.32 | 5.46 | 4294.6 | [Passed 9/9](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-834.vpr-834.vpr_s/output/validation/834.vpr_s-awbc6ykv/results.json) |
+| [835.gem5_s](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-835.gem5-835.gem5_s/output/835.gem5_s.csv) | 12.93 | 12.72 | 0.16 | 661.8 | [Passed 1/1](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-835.gem5-835.gem5_s/output/validation/835.gem5_s-9v1tx0fw/results.json) |
+| [838.diamond_s](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-838.diamond-838.diamond_s/output/838.diamond_s.csv) | 67.70 | 52.93 | 14.73 | 1807.5 | [Passed 1/1](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-838.diamond-838.diamond_s/output/validation/838.diamond_s-8ogi6_69/results.json) |
+| [846.minizinc_s](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-846.minizinc-846.minizinc_s/output/846.minizinc_s.csv) | 2.87 | 2.57 | 0.26 | 355.5 | [Passed 2/2](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-846.minizinc-846.minizinc_s/output/validation/846.minizinc_s-_ew0hpgj/results.json) |
+| [853.ns3_s](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-853.ns3-853.ns3_s/output/853.ns3_s.csv) | 25.31 | 25.15 | 0.10 | 895.1 | [Passed 4/4](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-853.ns3-853.ns3_s/output/validation/853.ns3_s-aw8vvk_f/results.json) |
+| [854.graph500_s](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-854.graph500-854.graph500_s/output/854.graph500_s.csv) | 32.94 | 32.17 | 0.57 | 1743.9 | [Passed 4/4](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-854.graph500-854.graph500_s/output/validation/854.graph500_s-2vahvb53/results.json) |
 
 The UART logs also provide the whole-simulation statistics below. Each benchmark name links to its UART log.
 
 | Benchmark | Total target cycles | Effective emulation rate (MHz) | FMR |
 |---|---:|---:|---:|
-| [801.xz_s](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-801.xz-801.xz_s/uartlog) | 48,162,474,362 | 31.618 | 1.27 |
-| [807.ntest_s](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-807.ntest-807.ntest_s/uartlog) | 3,925,329,872 | 31.570 | 1.27 |
-| [817.flac_s](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-817.flac-817.flac_s/uartlog) | 22,912,459,187 | 35.068 | 1.14 |
-| [821.gcc_s](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-821.gcc-821.gcc_s/uartlog) | 2,778,604,292 | 27.996 | 1.43 |
-| [823.llvm_s](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-823.llvm-823.llvm_s/uartlog) | 11,158,521,992 | 29.521 | 1.35 |
-| [827.cppcheck_s](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-827.cppcheck-827.cppcheck_s/uartlog) | 170,178,486,557 | 29.295 | 1.37 |
-| [829.abc_s](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-829.abc-829.abc_s/uartlog) | 8,776,861,172 | 28.814 | 1.39 |
-| [834.vpr_s](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-834.vpr-834.vpr_s/uartlog) | 119,700,508,622 | 27.830 | 1.44 |
-| [835.gem5_s](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-835.gem5-835.gem5_s/uartlog) | 15,502,847,747 | 35.472 | 1.13 |
-| [838.diamond_s](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-838.diamond-838.diamond_s/uartlog) | 70,170,784,532 | 38.880 | 1.03 |
-| [846.minizinc_s](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-846.minizinc-846.minizinc_s/uartlog) | 5,336,684,432 | 27.986 | 1.43 |
-| [853.ns3_s](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-853.ns3-853.ns3_s/uartlog) | 27,675,780,827 | 31.220 | 1.28 |
-| [854.graph500_s](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-854.graph500-854.graph500_s/uartlog) | 35,372,073,662 | 20.346 | 1.97 |
+| [801.xz_s](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-801.xz-801.xz_s/uartlog) | 48,206,579,192 | 31.588 | 1.27 |
+| [807.ntest_s](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-807.ntest-807.ntest_s/uartlog) | 4,079,696,777 | 31.500 | 1.27 |
+| [817.flac_s](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-817.flac-817.flac_s/uartlog) | 23,022,721,262 | 34.967 | 1.14 |
+| [821.gcc_s](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-821.gcc-821.gcc_s/uartlog) | 2,844,761,537 | 28.024 | 1.43 |
+| [823.llvm_s](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-823.llvm-823.llvm_s/uartlog) | 11,224,679,237 | 29.488 | 1.36 |
+| [827.cppcheck_s](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-827.cppcheck-827.cppcheck_s/uartlog) | 170,399,010,707 | 29.287 | 1.37 |
+| [829.abc_s](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-829.abc-829.abc_s/uartlog) | 8,865,070,832 | 28.825 | 1.39 |
+| [834.vpr_s](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-834.vpr-834.vpr_s/uartlog) | 119,435,879,642 | 27.811 | 1.44 |
+| [835.gem5_s](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-835.gem5-835.gem5_s/uartlog) | 21,875,995,682 | 33.056 | 1.21 |
+| [838.diamond_s](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-838.diamond-838.diamond_s/uartlog) | 70,236,941,777 | 38.860 | 1.03 |
+| [846.minizinc_s](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-846.minizinc-846.minizinc_s/uartlog) | 10,033,848,827 | 28.226 | 1.42 |
+| [853.ns3_s](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-853.ns3-853.ns3_s/uartlog) | 27,830,147,732 | 31.091 | 1.29 |
+| [854.graph500_s](../sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-854.graph500-854.graph500_s/uartlog) | 35,504,388,152 | 20.359 | 1.96 |
 
-Effective emulation rate is the number of simulated target cycles per real-life host second, expressed in millions. It is not the target processor's configured clock frequency. FMR is the reported FPGA-host-cycle to target-cycle ratio; a value near 1 means little FPGA-cycle overhead. These cycle and rate figures refer to the fastest target clock and cover the entire simulation, including boot and shutdown; they are not benchmark-region cycle counts.
+Effective emulation rate is the number of simulated target cycles per real-life host second, expressed in millions. It is not the target processor's configured clock frequency. FMR is the reported FPGA-host-cycle to target-cycle ratio; a value near 1 means little FPGA-cycle overhead. These cycle and rate figures refer to the fastest target clock and cover the entire simulation, including boot, guest artifact collection, and shutdown; they are not benchmark-region cycle counts.
 
-The intspeed wrapper runs its benchmark script in the foreground and has no fixed 10-second completion-polling sleep. Host emulation time still includes boot and shutdown overhead; for example, GCC reports 0.31 guest benchmark seconds and 99.2 host emulation seconds. The per-benchmark host times must not be summed and described as batch elapsed time because all 13 jobs ran concurrently.
+The intspeed wrapper runs its benchmark script in the foreground and has no fixed 10-second completion-polling sleep. It preserves individual command stdout/stderr redirections and collects files after the timed script finishes. Host emulation time includes boot and guest collection overhead; for example, GCC reports **0.31 guest benchmark seconds** and **101.5 host emulation seconds**. The per-benchmark host times must not be summed and described as batch elapsed time because all 13 jobs ran concurrently.
 
-The [suite manager log](../sims/firesim/deploy/logs/2026-10-23--04-55-25-runworkload-82TL4CUYJ1G0RHDJ.log) spans 2026-10-23 **04:55:25.289–06:32:25.416 UTC**, approximately **97 minutes**. This is the logged duration of the `runworkload` invocation, including launch, monitoring, and result collection. Run-farm provisioning and infrastructure setup are outside that interval. Cppcheck was the longest-running collected simulation at **5,809.1 host seconds (96 minutes 49.1 seconds)**, followed by VPR at **4,301.2 host seconds (71 minutes 41.2 seconds)**.
+The [suite manager log](../sims/firesim/deploy/logs/2026-11-02--11-03-38-runworkload-QUS5IPUNT1JH9LOV.log) spans 2026-11-02 **11:03:38.722–12:40:54.547 UTC**, exactly **5,835.825 seconds (1 hour 37 minutes 15.825 seconds)**. This is the logged duration of the `runworkload` invocation, including launch, monitoring, and result collection. Run-farm provisioning and infrastructure setup are outside that interval. Cppcheck was the longest-running simulation at **5,818.3 host seconds (96 minutes 58.3 seconds)**, followed by VPR at **4,294.6 host seconds (71 minutes 34.6 seconds)**.
 
 **IPC is unavailable.** No retired-instruction counters or AutoCounter result files were collected, and the UART logs explicitly say instruction tracing was disabled. IPC requires retired instructions and core cycles over the same measurement interval (`IPC = delta(instret) / delta(core cycles)`). Neither benchmark elapsed time nor the whole-simulation cycle total supplies the missing retired-instruction count.
 
-The collected benchmark outputs provide these additional execution checks:
+Correctness was checked with [`make check`](../software/spec2026/check-results.py) using each benchmark's collected `.files` directory and SPEC's supplied `pre-compare.cmd` and `compare.cmd` commands. The checker preserves SPEC's comparison options and tolerances, uses host-native preprocessing tools where required, and records each result in a `results.json` file linked from the timing table. All **18 preprocessing commands** and **46 output comparisons** passed. Validation runs after simulation collection; its execution time is not included in the timing CSVs or UART emulation times.
 
-- [XZ output](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-801.xz-801.xz_s/output/801.xz_s.out): all 12 buffer tests report `OK!`, including successful decompression/hash checks and comparisons of uncompressed data. Its [stderr](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-801.xz-801.xz_s/output/801.xz_s.err) contains compression-length diagnostics, with no explicit failed-command marker in the timing record.
-- [Cppcheck output](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-827.cppcheck-827.cppcheck_s/output/827.cppcheck_s.out): `Testing Complete`, 4,428 tests, 335 todos, and `Tests failed: 0`. The subsequent sample `hello.c` analysis emits array-bounds diagnostics; these are analyzer output, and the timing record contains no nonzero-exit marker.
-- [VPR output](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-834.vpr-834.vpr_s/output/834.vpr_s.out): ends with `VPR succeeded` and `VPR success: 1`.
-- [Graph500 output](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-854.graph500-854.graph500_s/output/854.graph500_s.out): all 64 BFS verification runs report success; the APSP phase reports completion for 100 vertices and 62 edges, with shortest-path results written for verification.
-- [DIAMOND output](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test/spec-intspeed-test-838.diamond-838.diamond_s/output/838.diamond_s.out): reports 17,795 pairwise alignments / HSPs and 14,320 aligned queries.
+For example, reproduce XZ's correctness check with:
 
-The `*** PASSED ***` UART marker and the manager's successful simulation exit confirm simulator completion and result collection; they are not proof of full SPEC output validation. The checks above are limited to messages produced by the benchmark programs themselves.
+```bash
+cd /scratch/jfx/spec26-cy/software/spec2026
+make check TEST=801.xz_s \
+  OUTPUT=/scratch/jfx/spec26-cy/sims/firesim/deploy/results-workload/2026-11-02--11-03-38-spec-intspeed-test/spec-intspeed-test-801.xz-801.xz_s/output
+```
+
+The `output/<benchmark>.out` and `.err` files contain run-script diagnostics and command announcements. Individual benchmark stdout/stderr and generated result files are preserved in `output/<benchmark>.files/`, together with `command-status.csv`, `commands.cmd`, and `run.sh`. The adjacent `.exitcode` and `.collection-status` files are zero for every benchmark in this run. The saved correctness reports establish output comparisons separately from the simulator's `*** PASSED ***` marker.
+
+The earlier [2026-10-23--04-55-25-spec-intspeed-test](../sims/firesim/deploy/results-workload/2026-10-23--04-55-25-spec-intspeed-test) run remains a historical source. Its timings have been superseded in this report by the completed November 2 run and its SPEC correctness checks.
